@@ -1,0 +1,44 @@
+
+---
+
+## **2. SQL Schema (SQL/schema.sql)**
+
+```sql
+CREATE TABLE bike_share (
+    ride_id INTEGER PRIMARY KEY,
+    start_time DATETIME,
+    end_time DATETIME,
+    start_station TEXT,
+    end_station TEXT,
+    user_type TEXT,
+    duration_minutes REAL,
+    bike_id TEXT
+);
+SELECT strftime('%Y-%m', start_time) AS month, COUNT(*) AS total_rides
+FROM bike_share
+GROUP BY month
+ORDER BY month;
+SELECT start_station, COUNT(*) AS rides_started
+FROM bike_share
+GROUP BY start_station
+ORDER BY rides_started DESC;
+SELECT user_type, AVG(duration_minutes) AS avg_duration, COUNT(*) AS total_rides
+FROM bike_share
+GROUP BY user_type;
+
+---
+
+### **2. SQL Schema & Queries**
+
+**SQL/schema.sql**
+```sql
+CREATE TABLE bike_share (
+    ride_id INTEGER PRIMARY KEY,
+    start_time DATETIME,
+    end_time DATETIME,
+    start_station TEXT,
+    end_station TEXT,
+    user_type TEXT,
+    duration_minutes REAL,
+    bike_id TEXT
+);
