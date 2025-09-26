@@ -1,0 +1,35 @@
+# Cyclist Bike-Share Case Study
+
+## Project Overview
+This project analyzes bike-share data to understand usage patterns, seasonal trends, station performance, and user behavior. The insights are generated using SQL, Google Sheets pivot tables, and Tableau visualizations.
+
+## Dataset
+The dataset contains bike-share ride information, including ride start/end times, station locations, user types, and ride durations.
+
+**Columns Include:**
+- `ride_id`
+- `start_time`, `end_time`
+- `start_station`, `end_station`
+- `user_type` (Subscriber or Customer)
+- `duration_minutes`
+- `bike_id`
+
+## Project Structure
+- **SQL/**: Database schema and example queries.
+- **Google_Sheets/**: Pivot tables and charts for analysis.
+- **Tableau/**: Dashboards for visualization.
+- **data/**: Raw CSV file.
+- **reports/**: Exported PDFs summarizing findings.
+
+## SQL Schema
+```sql
+CREATE TABLE bike_share (
+    ride_id INTEGER PRIMARY KEY,
+    start_time DATETIME,
+    end_time DATETIME,
+    start_station TEXT,
+    end_station TEXT,
+    user_type TEXT,
+    duration_minutes REAL,
+    bike_id TEXT
+);
